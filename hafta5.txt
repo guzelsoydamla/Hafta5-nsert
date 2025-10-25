@@ -1,0 +1,216 @@
+create database bakkal ;
+go
+use bakkal ;
+go 
+
+create table personel (
+
+personel_id int primary key, 
+personel_adi nchar,
+personel_soyadi nchar);
+
+create table ürünler (
+ürün_id int primary key,
+ürün_adi nchar,
+ürün_adedi smallmoney ,
+ürün_fiyati int,
+satilan_ürün_adedi int,
+ürün_satiş_fiyati smallint);
+
+create table stok (
+stok_id int primary key,
+alinan_ürün_adi nchar,
+alinan_ürün_adedi int,
+kalan_ürün_adedi int,
+alinan_ürün_fiyati smallint ) ;
+
+create table tedarikçiler (
+tedarikçi_id int primary key,
+tedarikçi_adi nchar,
+tedarikçi_soyadi nchar,
+tedarikçi_telefonu int, 
+tedarikçi_adresi nchar);
+
+create table katagoriler (
+katagori_id int primary key,
+katagori_adi nchar);
+
+create table kasa (
+kasa_id int primary key,
+gün_sonu_kazanc smallint,
+ay_sonu_kazanc smallmoney,
+ödenecek_borclar smallmoney,
+ay_sonu_kalan smallmoney,
+alacaklar smallmoney);
+
+create table musteri (
+musteri_id int primary key,
+musteri_adi nchar,
+musteri_telefon int);
+
+insert into musteri (musteri_id,musteri_adi) values (4,damla) 
+
+
+inset into musteri_tablo () values ()
+//tabloyu kodla yazma şeklidir 
+
+
+
+
+create database bakkal ;
+go
+use bakkal ;
+go 
+
+create table personel (
+
+personel_id int primary key, 
+personel_adi varchar(50),
+personel_soyadi varchar(50));
+
+create table ürünler (
+ürün_id int primary key,
+ürün_adi varchar(50),
+ürün_adedi smallmoney ,
+ürün_fiyati int,
+satilan_ürün_adedi int,
+ürün_satiş_fiyati smallint);
+
+create table stok (
+stok_id int primary key,
+alinan_ürün_adi varchar(50),
+alinan_ürün_adedi int,
+kalan_ürün_adedi int,
+alinan_ürün_fiyati smallint ) ;
+
+create table tedarikçiler (
+tedarikçi_id int primary key,
+tedarikçi_adi varchar(50),
+tedarikçi_soyadi varchar(50),
+tedarikçi_telefonu int, 
+tedarikçi_adresi varchar(50));
+
+create table katagoriler (
+katagori_id int primary key,
+katagori_adi varchar(50));
+
+create table kasa (
+kasa_id int primary key,
+gün_sonu_kazanc smallint,
+ay_sonu_kazanc smallmoney,
+ödenecek_borclar smallmoney,
+ay_sonu_kalan smallmoney,
+alacaklar smallmoney);
+
+create table musteri (
+musteri_id int primary key,
+musteri_adi varchar(50),
+musteri_telefon int);
+
+ 
+
+use bakkal;
+go insert
+ into personel ( personel_id , personel_adi,personel_soyadi) values (4 ,'e','d') 
+ into personel ( personel_id , personel_adi,personel_soyadi) values (4 ,'m','g')   //tablo doldurmak yerine kodla tablo doldurma
+
+
+//yanlış bir değer girdik diyelim 
+update tablo_adı 
+set düzeltmek istediğin kutu adı = yanlış değer
+where yanlış olan kutunun adı= değeri
+
+örnek=>borç tablosunda b_id=3 yerinde miktar kısmında yanlışlıkla 18000 bin girlidi 8000 olması gerekti 
+update borç
+set miktar=18000
+where (b_id=3) şeklinde düzeltme olur
+
+
+//silmek istediğimiz değerlerde 
+deletefrom borc //silmek istediğin tablo adı
+where (b_id=3)  //silincek id 
+
+//yanlışı düzeltmek istersen   
+update musteriler 
+set musteri_adi='zeynep' //düzeltmek istediğin kutu ve doğru değer
+where musteri_id=3 düzeltmek isteidğin id
+
+(id'ler eşsizdir hepsine özeldir)
+
+
+
+İNSERT DOLDURMA KODLARI
+
+use bakkal
+go
+insert into personel ( personel_id , personel_adi,personel_soyadi) values (4 ,'ece','d') 
+insert into personel ( personel_id , personel_adi,personel_soyadi) values (5 ,'mert','g') 
+insert into personel ( personel_id , personel_adi,personel_soyadi) values (6 ,'fatma','t') 
+insert into personel ( personel_id , personel_adi,personel_soyadi) values (7 ,'ali','demir')
+insert into personel (personel_id , personel_adi,personel_soyadi) values (8,'eylül','açıl')
+
+
+insert into ürünler ( ürün_id,ürün_adi,ürün_adedi,ürün_fiyatı,satilan_ürün_adedi,ürün_satis_fiyati) values (10,'süt',100,20)
+insert into ürünler ( ürün_id,ürün_adi,ürün_adedi,ürün_fiyatı,satilan_ürün_adedi,ürün_satis_fiyati) values (11,'ekmek',200,10)
+insert into ürünler ( ürün_id,ürün_adi,ürün_adedi,ürün_fiyatı,satilan_ürün_adedi,ürün_satis_fiyati) values (12,'yumurta',500,10)
+insert into ürünler ( ürün_id,ürün_adi,ürün_adedi,ürün_fiyatı,satilan_ürün_adedi,ürün_satis_fiyati) values (13,'çikolata',800,30)
+insert into ürünler ( ürün_id,ürün_adi,ürün_adedi,ürün_fiyatı,satilan_ürün_adedi,ürün_satis_fiyati) values (14,'cips',600,50)
+
+insert into stok ( stok_id,alinan_ürün_adi,alinan_ürün_adedi,kalan_ürün_adedi,alinan_ürün_fiyati) values (15,'süt',200,50,20)
+insert into stok ( stok_id,alinan_ürün_adi,alinan_ürün_adedi,kalan_ürün_adedi,alinan_ürün_fiyati) values (16,'ekmek',100,50,20)
+insert into stok ( stok_id,alinan_ürün_adi,alinan_ürün_adedi,kalan_ürün_adedi,alinan_ürün_fiyati) values (17,'yumurta',300,30,10)
+insert into stok ( stok_id,alinan_ürün_adi,alinan_ürün_adedi,kalan_ürün_adedi,alinan_ürün_fiyati) values (18,'çikolata',400,30,20)
+insert into stok ( stok_id,alinan_ürün_adi,alinan_ürün_adedi,kalan_ürün_adedi,alinan_ürün_fiyati) values (19,'cips',100,40,20)
+
+insert into tedarikçiler ( tedarikçi_id,tedarikçi_adi,tedarikçi_soyadi,tedarikçi_telefonu,tedarikçi_adresi) values (20,'mehmet','kılıç',0212450,'kabak kokak')
+insert into tedarikçiler ( tedarikçi_id,tedarikçi_adi,tedarikçi_soyadi,tedarikçi_telefonu,tedarikçi_adresi) values (21,'açelya','beyaz',02126300,'kurt kokak')
+insert into tedarikçiler ( tedarikçi_id,tedarikçi_adi,tedarikçi_soyadi,tedarikçi_telefonu,tedarikçi_adresi) values (22,'irem','kırmızı',0212789,'akıl kokak')
+insert into tedarikçiler ( tedarikçi_id,tedarikçi_adi,tedarikçi_soyadi,tedarikçi_telefonu,tedarikçi_adresi) values (23,'sude','kral',0212230,'tabak kokak')
+insert into tedarikçiler ( tedarikçi_id,tedarikçi_adi,tedarikçi_soyadi,tedarikçi_telefonu,tedarikçi_adresi) values (24,'ırmak','güzel',0212500,'cam kokak')
+
+insert into musteri ( musteri_id,musteri_adi_musteri_telefon ) values ( 24,'melek',123456)
+insert into musteri ( musteri_id,musteri_adi_musteri_telefon ) values ( 25,'kamil',16548)
+insert into musteri ( musteri_id,musteri_adi_musteri_telefon ) values ( 26,'mercan',556456)
+
+insert into katagoriler ( katagori_id,katagori_adi) values ( 27,'süt ürünü')
+insert into katagoriler ( katagori_id,katagori_adi) values ( 28,'tahıl ürünü')
+insert into katagoriler ( katagori_id,katagori_adi) values ( 29,'aburcubur ürünü')
+
+insert into kasa ( kasa_id,gün_sonu_kazanç,ay_sonu_kazanc,ödenecek_borclar,ay_sonu_kalan,alacaklar) values (30,10000,60000,3000,50000,2000)
+insert into kasa ( kasa_id,gün_sonu_kazanç,ay_sonu_kazanc,ödenecek_borclar,ay_sonu_kalan,alacaklar) values (31,10000,60000,3000,50000,2000)
+insert into kasa ( kasa_id,gün_sonu_kazanç,ay_sonu_kazanc,ödenecek_borclar,ay_sonu_kalan,alacaklar) values (32,10000,60000,3000,50000,2000)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
